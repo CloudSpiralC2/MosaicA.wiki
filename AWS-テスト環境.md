@@ -1,0 +1,4 @@
+- 参考: http://liginc.co.jp/web/programming/server/111161 
+- MosaicAが稼働しているインスタンスでAMI(Amazon Machine Image)を作成しました．
+- 必要に応じてインスタンスを立てて，そこでテストしたらいいと思います．
+- もともとMosaicAをデプロイしたc2ec2appってのがとりあえず本番環境ということで．
