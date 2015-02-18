@@ -12,6 +12,7 @@
 
 ### Java
 - `$ sudo yum -y install java-1.8.0-openjdk-devel`
+- `$ sudo alternatives --config java`   // 1.8を選択
 
 ### tomcat
 - install
