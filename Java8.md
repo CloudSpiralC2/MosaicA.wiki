@@ -1,0 +1,84 @@
+# MosaicAでJava8が必要かもしれないのでメモ
+
+## eclipse設定 
+- http://javatechnology.net/tool/eclipse-kepler-java8/
+ - デフォルトではラムダ式など認識してくれないのでここの通りに
+
+## Linux設定(サーバ)
+- 問題
+ - AWSで使ってるjdkは1.7
+ - AWSで使ってるtomcatは7
+      - どちらもJava8に対応してない？
+
+### Java
+- `$ sudo yum -y install java-1.8.0-openjdk-devel`
+
+### tomcat
+- install
+ - `$ sudo yum install tomcat8 tomcat8-webapps`
+
+- Tomcatの細かい設定
+ - CORSフィルタを入れる 
+
+     - `sudo wget -O /usr/share/tomcat8/lib/cors-filter-2.1.2.jar http://search.maven.org/remotecontent?filepath=com/thetransactioncompany/cors-filter/2.1.2/cors-filter-2.1.2.jar`
+  
+     - `sudo wget -O /usr/share/tomcat8/lib/java-property-utils-1.9.1.jar http://search.maven.org/remotecontent?filepath=com/thetransactioncompany/java-property-utils/1.9.1/java-property-utils-1.9.1.jar`
+
+
+ - web.xmlの編集 (http://software.dzhuvinov.com/cors-filter-installation.html)
+
+```
+ 	<filter>
+		<!-- The CORS filter with parameters -->
+		<filter-name>CORS</filter-name>
+		<filter-class>com.thetransactioncompany.cors.CORSFilter</filter-class>
+		
+		<!-- Note: All parameters are options, if omitted the CORS 
+		     Filter will fall back to the respective default values.
+		  -->
+		<init-param>
+			<param-name>cors.allowGenericHttpRequests</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>cors.allowOrigin</param-name>
+			<param-value>*</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>cors.allowSubdomains</param-name>
+			<param-value>false</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>cors.supportedMethods</param-name>
+			<param-value>GET, HEAD, POST, OPTIONS</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>cors.supportedHeaders</param-name>
+			<param-value>*</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>cors.exposedHeaders</param-name>
+			<param-value>X-Test-1, X-Test-2</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>cors.supportsCredentials</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>cors.maxAge</param-name>
+			<param-value>3600</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<!-- CORS Filter mapping -->
+		<filter-name>CORS</filter-name>
+		<url-pattern>*</url-pattern>
+	</filter-mapping>
+```
