@@ -15,8 +15,10 @@
 - `$ sudo alternatives --config java`   // 1.8を選択
 
 ### tomcat
+- こちらは8はいらないかもしれない
 - install
  - `$ sudo yum install tomcat8 tomcat8-webapps`
+
 
 - Tomcatの細かい設定
  - CORSフィルタを入れる 
@@ -83,3 +85,5 @@
 		<url-pattern>*</url-pattern>
 	</filter-mapping>
 ```
+
+/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.5.amzn1.x86_64/jre
