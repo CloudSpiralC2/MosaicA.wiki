@@ -1,4 +1,9 @@
 # MosaicAでJava8が必要かもしれないのでメモ
+- 並列処理したい
+- Java8なら簡単にかけるらしい
+- tomcat7 java8 → 動かない
+- tomcat8 java8 → 動かない
+- jerseyが原因っぽい ← いまここ
 
 ## eclipse設定 
 - http://javatechnology.net/tool/eclipse-kepler-java8/
@@ -29,7 +34,7 @@
 
 
  - web.xmlの編集 (http://software.dzhuvinov.com/cors-filter-installation.html)
-
+     - 必要ならば
 ```
  	<filter>
 		<!-- The CORS filter with parameters -->
@@ -85,5 +90,11 @@
 		<url-pattern>*</url-pattern>
 	</filter-mapping>
 ```
+- tomcatのJavaの設定
+     - conf/tomcat8.conf 
+     - JAVA_HOME = "java8の位置" (/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.5.amzn1.x86_64/jre)
+     ="/usr/lib/jvm/jre"
 
-/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.5.amzn1.x86_64/jre
+
+
+
