@@ -5,7 +5,11 @@
 - tomcat8 java8 → 動かない
 - jerseyが原因っぽい 
 - 敵はJerseyにあり
-- ラムダ式は動いたけどモザイク処理が動かない ← いまここ
+- ラムダ式は動いたけどモザイク処理が動かない 
+- org.glassfish.jersey.internal.util.Base64.encode()に問題ありか？ ← いまここ
+ - https://java.net/jira/browse/GLASSFISH-20822
+- tomcat7 java8も動作確認
+
 
 ## eclipse設定 
 - http://javatechnology.net/tool/eclipse-kepler-java8/
