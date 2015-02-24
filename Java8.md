@@ -26,6 +26,7 @@
 - `$ sudo alternatives --config java`   // 1.8を選択
 
 ### tomcat
+たぶんいらない
 - install
  - `$ sudo yum install tomcat8 tomcat8-webapps`
 
