@@ -21,12 +21,11 @@
  - AWSで使ってるtomcatは7
       - どちらもJava8に対応してない？
 
-### Java
+### Java8
 - `$ sudo yum -y install java-1.8.0-openjdk-devel`
 - `$ sudo alternatives --config java`   // 1.8を選択
 
-### tomcat
-# たぶんいらない
+### tomcat8 (たぶんいらない)
 - install
  - `$ sudo yum install tomcat8 tomcat8-webapps`
 
@@ -99,7 +98,6 @@
      - conf/tomcat8.conf 
      - JAVA_HOME = "java8の位置" (/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.5.amzn1.x86_64/jre)
      ="/usr/lib/jvm/jre"
-
 
 
 
