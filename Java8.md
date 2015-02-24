@@ -3,7 +3,9 @@
 - Java8なら簡単にかけるらしい
 - tomcat7 java8 → 動かない
 - tomcat8 java8 → 動かない
-- jerseyが原因っぽい ← いまここ
+- jerseyが原因っぽい 
+- 敵はJerseyにあり
+- ラムダ式は動いたけどモザイク処理が動かない ← いまここ
 
 ## eclipse設定 
 - http://javatechnology.net/tool/eclipse-kepler-java8/
@@ -20,10 +22,8 @@
 - `$ sudo alternatives --config java`   // 1.8を選択
 
 ### tomcat
-- こちらは8はいらないかもしれない
 - install
  - `$ sudo yum install tomcat8 tomcat8-webapps`
-
 
 - Tomcatの細かい設定
  - CORSフィルタを入れる 
