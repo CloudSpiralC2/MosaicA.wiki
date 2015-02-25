@@ -25,6 +25,40 @@
 - `$ sudo yum -y install java-1.8.0-openjdk-devel`
 - `$ sudo alternatives --config java`   // 1.8を選択
 
+### Jersey
+- https://jersey.java.net/download.html から Jersey JAX-RS 2.0 RI bundle をダウンロード
+- 解凍したlib, ext, api直下にあるjarをアプリのlibにいれる
+ - ただしjavax.servlet-api-3.0.1.jarは入れない
+- もともとあるjerseyのjarは jersey-*, jsr311-api-1.1.1.jarを削除する
+- web.xmlの書き換え
+
+```
+	<servlet>
+		<servlet-name>MosaicA</servlet-name>
+		<servlet-class>com.sun.jersey.spi.container.servlet.ServletContainer</servlet-class>
+
+		<init-param>
+			<param-name>com.sun.jersey.config.property.packages</param-name>
+			<param-value>jp.cspiral.mosaica</param-value>
+		</init-param>
+	</servlet>
+```
+
+を
+
+```
+	<servlet>
+		<servlet-name>MosaicA</servlet-name>
+		<servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+
+		<init-param>
+			<param-name>jersey.config.server.provider.packages</param-name>
+			<param-value>jp.cspiral.mosaica</param-value>
+		</init-param>
+	</servlet>
+```
+
+
 ### tomcat8 (たぶんいらない)
 - install
  - `$ sudo yum install tomcat8 tomcat8-webapps`
