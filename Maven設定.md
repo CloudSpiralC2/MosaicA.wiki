@@ -23,26 +23,38 @@ Mavenを使って既存のリモート(ローカルも化)のtomcatにJerseyで�
     <servers>
       <server>
         <id>tomcat-test</id>
-        <username>tktk</username>
-        <password>tktk</password>
+        <username>user</username>
+        <password>pass</password>
       </server>
     </servers>
 
-- idはpom.xmlに書いたものと合わせること
-
-### pom.xmlにこういう書き方もできるとか
-
+###  pom.xml
     <!-- Tomcat plugin -->  
     <plugin>  
         <groupId>org.apache.tomcat.maven</groupId>  
         <artifactId>tomcat7-maven-plugin</artifactId>  
         <version>2.2</version>  
         <configuration>  
-            <path>/${project.build.finalName}</path>  
+            <server>tomcat-test</server>
+            <path>/hogehoge</path>  
+            <url>http://SERVER_ADDRESS:8080/manager/text</url>  
+        </configuration>  
+    </plugin>
+
+### pom.xmlにまとめて書くやり方
+
+    <!-- Tomcat plugin -->  
+    <plugin>  
+        <groupId>org.apache.tomcat.maven</groupId>  
+        <artifactId>tomcat7-maven-plugin</artifactId>  
+        <version>2.2</version>  
+        <configuration>   
+            <server>tomcat-test</server>
+            <path>/hogehoge</path>  
             <update>true</update>  
-            <url>http:// localhost:8080/manager/text</url>  
-            <username>tomcat</username>  
-            <password>tomcatuser</password>  
+            <url>http://SERVER_ADDRESS:8080/manager/text</url>  
+            <username>user</username>  
+            <password>pass</password>  
         </configuration>  
     </plugin>
 
