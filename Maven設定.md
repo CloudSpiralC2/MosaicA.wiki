@@ -19,6 +19,7 @@ Mavenを使って既存のリモート(ローカルも化)のtomcatにJerseyで�
 
 ## maven側
 ### setting.xml修正
+mavenが参照する設定ファイル。Eclipseで確認する場合は設定>maven>ユーザー設定
 
     <servers>
       <server>
