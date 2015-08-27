@@ -21,13 +21,16 @@ Mavenを使って既存のリモート(ローカルも化)のtomcatにJerseyで�
 ### setting.xml修正
 mavenが参照する設定ファイル。Eclipseで確認する場合は設定>maven>ユーザー設定
 
-    <servers>
-      <server>
-        <id>tomcat-test</id>
-        <username>user</username>
-        <password>pass</password>
-      </server>
-    </servers>
+
+      <settings>
+        <servers>
+          <server>
+            <id>tomcat-test</id>
+            <username>user</username>
+            <password>pass</password>
+          </server>
+        </servers>
+      </settings>
 
 ###  pom.xml
     <!-- Tomcat plugin -->  
